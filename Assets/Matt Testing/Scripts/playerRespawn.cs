@@ -17,7 +17,7 @@ public class playerRespawn : NetworkBehaviour
 
     public delegate void OnPlayerRespawnCallback(NetworkObject respawnedPlayer);
 
-    private NewTankMovement movement;
+    private tankMovement movement;
     private tankCameraMovement TankCam;
     private playerAbilityManager upgrade;
     private playerShooting shooting;
@@ -48,7 +48,7 @@ public class playerRespawn : NetworkBehaviour
     private void Awake()
     {
         //sets player action refrecenes
-        movement = gameObject.GetComponent<NewTankMovement>();
+        movement = gameObject.GetComponent<tankMovement>();
         TankCam = gameObject.GetComponent<tankCameraMovement>();
         upgrade = gameObject.GetComponent<playerAbilityManager>();
         shooting = gameObject.GetComponent<playerShooting>();
@@ -70,7 +70,7 @@ public class playerRespawn : NetworkBehaviour
 
     void Update()
     {
-        if(health.currentHealth.Value <= 0 && !isDead && canDie)
+        if(health.currentHealth.Value <= 0 && canDie)
         {
             respawn();
         }
@@ -87,6 +87,7 @@ public class playerRespawn : NetworkBehaviour
     {
         Debug.Log("Start respawn");
         isDead = true;
+        canDie = false;
         setPlayerActions(false); // Stops the player actions
 
         StartCoroutine(CountdownRoutine(countdownTime)); // activates the UI
@@ -122,7 +123,7 @@ public class playerRespawn : NetworkBehaviour
         {
             OnPlayerRespawn?.Invoke(networkObject);
         }
-
+        canDie = true;
         isDead = false;
     }
 

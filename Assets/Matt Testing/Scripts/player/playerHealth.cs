@@ -140,7 +140,7 @@ public class playerHealth : NetworkBehaviour, dealDamage
 
         //StartCoroutine(FlashDamageColor(flashColor, mat));
 
-        if (currentHealth.Value <= 0)
+        if (currentHealth.Value == 0)
         {
             HandleDeath();
         }

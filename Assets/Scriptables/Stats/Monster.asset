@@ -21,12 +21,12 @@ MonoBehaviour:
     - rid: 8477348268728123611
   - _id: Move-Speed
     _type: 1
-    _baseValue: 14
+    _baseValue: 25
     _modifiers:
     - rid: 3963235259289174020
   - _id: Turning-Speed
     _type: 1
-    _baseValue: 120
+    _baseValue: 240
     _modifiers:
     - rid: 3963235327910609023
   - _id: Fly-Speed
@@ -52,7 +52,7 @@ MonoBehaviour:
     - rid: 3963235259289174018
   - _id: Bug-Damage
     _type: 1
-    _baseValue: 2
+    _baseValue: 5
     _modifiers: []
   - _id: Blackhole-Damage
     _type: 1
