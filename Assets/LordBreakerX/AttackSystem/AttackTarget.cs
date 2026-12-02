@@ -37,6 +37,11 @@ namespace LordBreakerX.AttackSystem
             }
         }
 
+        public AttackTarget(Transform targetTransform) : this(targetTransform, Vector3.zero)
+        {
+
+        }
+
         public AttackTarget(Vector3 targetPosition) : this(null, targetPosition)
         {
 

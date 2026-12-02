@@ -63,25 +63,19 @@ public class MonsterAttackState : MonsterState
         {
             Machine.ChangeState(_wanderState);
         }
-        else if (TryUpdateTarget())
-        {
-            AttackHandler.StartRandomAttack();
-        }
         else
         {
-            Machine.ChangeState(_wanderState);
-        }
-    }
+            AttackHandler.UpdateTarget(_playerAttackChance);
 
-    private bool TryUpdateTarget()
-    {
-        if (Probability.IsSuccessful(_playerAttackChance))
-        {
-            if (AttackHandler.TryTargetPlayer())
-                return true;
+            if (!AttackHandler.Target.IsTargettingObject)
+            {
+                Machine.ChangeState(_wanderState);
+            }
+            else
+            {
+                AttackHandler.StartRandomAttack();
+            }
         }
-
-        return AttackHandler.TryTargetRandomObject<dealDamage>();
     }
 
     public override State CreateCopy(IStateMachine machine) => new MonsterAttackState(machine, this);
