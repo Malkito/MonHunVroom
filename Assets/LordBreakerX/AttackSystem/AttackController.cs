@@ -1,3 +1,4 @@
+using LordBreakerX.Attributes;
 using LordBreakerX.Utilities;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,11 +24,17 @@ namespace LordBreakerX.AttackSystem
         [SerializeField]
         private LayerMask _ignoreLayers;
 
+        [SerializeField]
+        [TagDropdown]
+        private string _mainStructureTag;
+
         private ScriptableAttack _activeAttack;
 
         private List<Transform> _attackablePlayers = new List<Transform>();
 
         private List<PlayerAttackCooldown> _playersInCooldown = new List<PlayerAttackCooldown>();
+
+        private Transform _mainStructureTransform;
 
         #endregion
 
@@ -46,6 +53,8 @@ namespace LordBreakerX.AttackSystem
         public LayerMask IgnoredLayers => _ignoreLayers;
 
         public AttackTarget Target { get; private set; }
+
+        public AttackTarget NextTarget { get; private set; }
 
         #endregion
 
@@ -79,6 +88,13 @@ namespace LordBreakerX.AttackSystem
         {
             ScriptableAttackTable table = _attackTable.Clone(this);
             _attackTable = table;
+
+            GameObject mainStructure = GameObject.FindGameObjectWithTag(_mainStructureTag);
+
+            if (mainStructure != null)
+            {
+                _mainStructureTransform = mainStructure.transform;
+            }
         }
 
         private void Update()
@@ -146,73 +162,28 @@ namespace LordBreakerX.AttackSystem
             AttackStarted?.Invoke(_activeAttack);
         }
 
-        public void AttackRandomPosition()
-        {
-            Vector3 attackPosition = Random.insideUnitCircle * _randomAttackRadius;
-            attackPosition = new Vector3(attackPosition.x, transform.position.y, attackPosition.y);
-
-            if (NavMeshUtility.IsPathValid(transform.position, attackPosition))
-            {
-                Target = new AttackTarget(attackPosition);
-                StartRandomAttack();
-            }
-        }
-
-        public void AttackRandomPlayer()
-        {
-            if (TryTargetPlayer())
-            {
-                StartRandomAttack();
-            }
-        }
-
-        public bool TryTargetPlayer()
-        {
-            if (_attackablePlayers.Count > 0)
-            {
-                int randomPlayerIndex = Random.Range(0, _attackablePlayers.Count);
-                Transform player = _attackablePlayers[randomPlayerIndex];
-
-                Target = new AttackTarget(player, transform.position);
-                return true;
-            }
-
-            return false;
-        }
-
-        public void AttackRandomObject<THealth>()
-        {
-            if (TryTargetRandomObject<THealth>())
-            {
-                StartRandomAttack();
-            }
-        }
-
-        public bool TryTargetRandomObject<THealth>()
-        {
-            Target = TargetUtility.GetRandomTarget<THealth>(this);
-
-            return Target.IsTargettingObject && Target.GetPosition() != transform.position;
-        }
-
-        public void SetTarget(AttackTarget target)
-        {
-            Target = target;
-        }
-
-        public void SetTarget(Transform target, Vector3 fallbackPosition)
-        {
-            Target = new AttackTarget(target, fallbackPosition);
-        }
-
         public void SetTarget(Transform target)
         {
             Target = new AttackTarget(target, transform.position);
         }
 
-        public void SetTarget(Vector3 targetPosition)
+        public void UpdateTarget(float playerAttackChance = 70)
         {
-            Target = new AttackTarget(targetPosition);
+            if (_attackablePlayers.Count > 0 && Probability.IsSuccessful(playerAttackChance))
+            {
+                int playerIndex = Random.Range(0, _attackablePlayers.Count);
+                Transform playerTransform = _attackablePlayers[playerIndex];
+
+                Target = new AttackTarget(playerTransform);
+            }
+            else if (_mainStructureTransform != null)
+            {
+                Target = new AttackTarget(_mainStructureTransform);
+            }
+            else
+            {
+                Target = TargetUtility.GetRandomTarget<dealDamage>(this);
+            }
         }
 
         #endregion
