@@ -43,6 +43,8 @@ public class energySphereBullet : NetworkBehaviour, bullet
     [SerializeField] private SphereCollider SphereCollider;
 
 
+    [SerializeField] private GameObject ExplosionParticle;
+
     private bool canGrow = false;
 
     [SerializeField] private SoundID energySoundHigh;
@@ -109,15 +111,19 @@ public class energySphereBullet : NetworkBehaviour, bullet
                 spawnAndLaunchServerRpc();
             }
 
-            Destroy(gameObject);
-
         }
         else if(collision.gameObject.TryGetComponent(out dealDamage healthScript)) // if the collidied object can be damaged
         {
             healthScript.dealDamage(bulletSO.bulletDamage, Color.grey, BulletDamageOrigin); // deals damage to the collidied
 
-            DestroyServerRpc();
         }
+
+
+        spawnParticleServerRpc();
+
+        BroAudio.Stop(energySoundLow);
+        BroAudio.Stop(energySoundHigh);
+        DestroyServerRpc();
     }
 
     [ServerRpc(RequireOwnership = false)]
@@ -168,6 +174,12 @@ public class energySphereBullet : NetworkBehaviour, bullet
             float launchforce = Random.Range(minLaucnhSpeed, maxLaucnhSpeed); // sets the launch force
             rb.AddForce(launchDirection * launchforce, ForceMode.Impulse); // launches the bullet in the set direction, with the set speed
         }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void spawnParticleServerRpc()
+    {
+        Instantiate(ExplosionParticle, transform.position, Quaternion.identity);
     }
 
 
