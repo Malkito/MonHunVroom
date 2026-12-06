@@ -113762,6 +113762,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6921066267337494912, guid: a47ae4fcb7dd80e48bcc9e9e9cbce431, type: 3}
+      propertyPath: _mainStructureTag
+      value: MainBuilding
+      objectReference: {fileID: 0}
     - target: {fileID: 8299112889701966896, guid: a47ae4fcb7dd80e48bcc9e9e9cbce431, type: 3}
       propertyPath: m_LocalScale.x
       value: 31.43865
@@ -211957,7 +211961,7 @@ GameObject:
   - component: {fileID: 2043313095}
   m_Layer: 0
   m_Name: protectBuilding
-  m_TagString: Untagged
+  m_TagString: MainBuilding
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
