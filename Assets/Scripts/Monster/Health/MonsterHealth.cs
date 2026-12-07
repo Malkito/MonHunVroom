@@ -120,6 +120,8 @@ namespace LordBreakerX.Health
 
                 if (_currentHealth.Value <= 0)
                 {
+                    if (GetComponentInParent<MonsterAttackAnimator>() != null)
+                        ShowKaijuDeathClientRpc();
                     _onDeathServerSide.Invoke();
                     GameStateManager.Instance.setNewState(GameStateManager.State.RoundWon);
                     DespawnMonsterServerRpc();
@@ -131,6 +133,12 @@ namespace LordBreakerX.Health
         private void DespawnMonsterServerRpc()
         {
             NetworkObject.Despawn();
+        }
+
+        [ClientRpc]
+        private void ShowKaijuDeathClientRpc()
+        {
+            GetComponentInParent<MonsterAttackAnimator>()?.ShowDeath();
         }
 
         private void Update()

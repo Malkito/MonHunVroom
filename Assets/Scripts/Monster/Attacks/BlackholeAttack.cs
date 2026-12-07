@@ -16,6 +16,7 @@ public sealed class BlackholeAttack : ScriptableAttack
 
     private BlackholeController _currentBlackhole;
     private MonsterMovementController _monsterMovement;
+    private MonsterAttackAnimator _attackAnimator;
 
     private bool _spawnedBlackhole = false;
 
@@ -26,6 +27,7 @@ public sealed class BlackholeAttack : ScriptableAttack
     public override void OnAttackCreation()
     {
         _monsterMovement = Controller.GetComponent<MonsterMovementController>();
+        _attackAnimator = Controller.GetComponent<MonsterAttackAnimator>();
         _statHolder = Controller.GetComponent<StatHolder>();
     }
 
@@ -68,6 +70,13 @@ public sealed class BlackholeAttack : ScriptableAttack
                 Vector3 position = Controller.transform.position + _spawnOffset;
 
                 Vector3 direction = (position - targetPosition).normalized;
+                if (_attackAnimator != null)
+                {
+                    _monsterMovement.StopMovement();
+                    if (!_attackAnimator.ReadyToRelease(this, out position))
+                        return;
+                    direction = (targetPosition - position).normalized;
+                }
                 _currentBlackhole = _prefab.Clone(_attackDamage, position, direction);
 
                 Controller.SpawnProjectile(_currentBlackhole.gameObject);

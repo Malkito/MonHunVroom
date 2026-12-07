@@ -138,7 +138,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2378797744660724832, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 2215791633
+      value: 1931116123
       objectReference: {fileID: 0}
     - target: {fileID: 2588453922003134053, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
       propertyPath: m_IsActive
@@ -157,13 +157,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 55402133131c1094884313ecb4059620, type: 2}
     - target: {fileID: 5008790797301554141, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
+      propertyPath: _mainStructureTag
+      value: MainBuilding
+      objectReference: {fileID: 0}
+    - target: {fileID: 5008790797301554141, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
       propertyPath: '_eyes.Array.data[0]'
       value: 
-      objectReference: {fileID: 3563923434367080650}
+      objectReference: {fileID: 6262922865520249130}
     - target: {fileID: 5008790797301554141, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
       propertyPath: '_eyes.Array.data[1]'
       value: 
-      objectReference: {fileID: 3456361514399964864}
+      objectReference: {fileID: 6262922865520249130}
     - target: {fileID: 5039756964868264020, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
       propertyPath: _model
       value: 
@@ -307,10 +311,29 @@ MonoBehaviour:
     repeatWhileActive: 0
     repeatInterval: 2
     releaseTime: 0.8
+  - attack: {fileID: 11400000, guid: 6a2789ca147f0f54690c52f7cf67ca04, type: 2}
+    trigger: Digging_Faultline
+    moment: 2
+    speed: 1
+    repeatWhileActive: 0
+    repeatInterval: 2
+    releaseTime: 0.8
+  - attack: {fileID: 11400000, guid: 7568ebdb3ae3a0344bef2bc177e754e4, type: 2}
+    trigger: Unburrow_Ambush
+    moment: 2
+    speed: 1
+    repeatWhileActive: 0
+    repeatInterval: 2
+    releaseTime: 0.8
   _walkAnimSpeed: 1
   _runAnimSpeed: 1
   _locomotionDamp: 0.15
   _movingThreshold: 0.1
+  _leftHand: {fileID: 5028902446316497927}
+  _mouth: {fileID: 6262922865520249130}
+  _modelAsset: {fileID: 919132149155446097, guid: f9669ce58b5160041beaef9cd5480061, type: 3}
+  _deathClip: {fileID: -3311138185054009871, guid: 4c4ca9999c328bc4385af284d3018667, type: 3}
+  _previewOrb: {fileID: 0}
 --- !u!114 &6921066267337494912 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5008790797301554141, guid: 8d4e1c3e28847344ba58c4730ecf9ec8, type: 3}
@@ -478,6 +501,11 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   TransitionStateInfoList: []
   m_Animator: {fileID: 7426742610488010190}
+--- !u!4 &5028902446316497927 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8336658269400216664, guid: f9669ce58b5160041beaef9cd5480061, type: 3}
+  m_PrefabInstance: {fileID: 3925875157102860383}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &7426742610488010190 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f9669ce58b5160041beaef9cd5480061, type: 3}

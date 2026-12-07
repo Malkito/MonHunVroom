@@ -25,6 +25,18 @@ public class MonsterAttackAnimator : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _locomotionDamp = 0.15f;
     [SerializeField, Min(0f)] private float _movingThreshold = 0.1f;
 
+    [Header("Specials: Blackhole, Swarm, Death")]
+    [SerializeField] private Transform _leftHand;
+    [SerializeField] private Transform _mouth;
+    [SerializeField] private GameObject _modelAsset;
+    [SerializeField] private AnimationClip _deathClip;
+
+    [Header("Preview only (leave empty to use the game VFX)")]
+    [SerializeField] private GameObject _previewOrb;
+
+    // Values taken from the Blender preview of Blackhole_C_Sling (rig space, converted to Unity axes).
+    private static readonly Vector3 OrbOffset = new Vector3(0.35f, 1.25f, 1.05f);
+
     private Dictionary<System.Type, AttackAnimationEntry> _entriesByType;
     private AttackAnimationEntry _currentEntry;
     private bool _fired;
@@ -34,6 +46,10 @@ public class MonsterAttackAnimator : MonoBehaviour
     private bool _hasLocomotionParameter;
     private bool _hasLocomotionSpeedParameter;
     private bool _hasAttackSpeedParameter;
+    private ScriptableAttack _charging;
+    private float _releaseAt;
+    private float _chargeStartedAt;
+    private GameObject _orb;
 
     private void Awake()
     {
@@ -64,6 +80,8 @@ public class MonsterAttackAnimator : MonoBehaviour
     {
         _attackController.AttackStarted -= HandleStarted;
         _attackController.AttackStopped -= HandleStopped;
+        _charging = null;
+        DiscardOrb();
     }
 
     private void HandleStarted(ScriptableAttack attack)
@@ -80,6 +98,12 @@ public class MonsterAttackAnimator : MonoBehaviour
 
     private void HandleStopped(ScriptableAttack attack)
     {
+        if (_charging == attack)
+        {
+            _charging = null;
+            DiscardOrb();
+        }
+
         if (_currentEntry != null && _currentEntry.moment == TriggerMoment.OnEnd && !_fired)
             Fire(_currentEntry);
 
@@ -95,6 +119,95 @@ public class MonsterAttackAnimator : MonoBehaviour
 
         UpdateLocomotion();
         UpdateAttackAnimation();
+    }
+
+    private void LateUpdate()
+    {
+        if (_orb == null)
+            return;
+
+        // Grows from Blender frame 12 to frame 22, same as the preview.
+        float frame = (Time.time - _chargeStartedAt) * 24f + 1f;
+        float scale = _animator.transform.lossyScale.y;
+        _orb.transform.localScale = Vector3.one * (Mathf.Clamp((frame - 12f) / 10f, 0f, 0.92f) * scale);
+        _orb.transform.position = _leftHand.position + _animator.transform.rotation * (OrbOffset * scale);
+
+        if (Time.time >= _releaseAt)
+            AttachOrbToBlackhole();
+    }
+
+    // Called by BlackholeAttack and BugAttack every frame until it returns true.
+    // The first call starts the wind-up animation.
+    public bool ReadyToRelease(ScriptableAttack attack, out Vector3 origin)
+    {
+        bool sling = attack is BlackholeAttack;
+        origin = (sling ? _leftHand : _mouth).position;
+        if (_charging != attack)
+        {
+            _charging = attack;
+            if (_hasAttackSpeedParameter)
+                _animator.SetFloat(AttackSpeedHash, 1f);
+            SetTrigger(sling ? "Blackhole_C_Sling" : "Swarm_A_Exhale");
+            // The sling opens on Blender frame 35. Exhalation begins on frame 20.
+            _releaseAt = Time.time + (sling ? 34f : 19f) / 24f;
+            _chargeStartedAt = Time.time;
+            DiscardOrb();
+            if (sling && _previewOrb != null)
+                _orb = Instantiate(_previewOrb);
+        }
+        return Time.time >= _releaseAt;
+    }
+
+    // Plays Death_A on a visual copy, because the monster itself is despawned on death.
+    public void ShowDeath()
+    {
+        Transform source = _animator.transform;
+        GameObject body = Instantiate(_modelAsset, source.position, source.rotation);
+        body.transform.localScale = source.lossyScale;
+        var copies = body.GetComponentsInChildren<SkinnedMeshRenderer>();
+        foreach (SkinnedMeshRenderer original in _animator.GetComponentsInChildren<SkinnedMeshRenderer>())
+        {
+            foreach (SkinnedMeshRenderer copy in copies)
+                if (copy.name == original.name)
+                {
+                    copy.sharedMaterials = original.sharedMaterials;
+                    break;
+                }
+        }
+        Animator animator = body.GetComponent<Animator>();
+        animator.runtimeAnimatorController = _animator.runtimeAnimatorController;
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        animator.Play("Base Layer.Death_A", 0, 0f);
+        animator.Update(0f);
+        Destroy(body, _deathClip.length + 0.2f);
+    }
+
+    // The attack spawns the blackhole during Update, so it already exists here.
+    private void AttachOrbToBlackhole()
+    {
+        BlackholeController closest = null;
+        foreach (BlackholeController blackhole in FindObjectsByType<BlackholeController>(FindObjectsSortMode.None))
+            if (closest == null || (blackhole.transform.position - _leftHand.position).sqrMagnitude
+                    < (closest.transform.position - _leftHand.position).sqrMagnitude)
+                closest = blackhole;
+
+        if (closest == null)
+            return;
+
+        foreach (Renderer vfx in closest.GetComponentsInChildren<Renderer>())
+            vfx.enabled = false;
+
+        _orb.transform.position = closest.transform.position;
+        _orb.transform.SetParent(closest.transform, true);
+        _orb = null;
+    }
+
+    private void DiscardOrb()
+    {
+        if (_orb != null)
+            Destroy(_orb);
+        _orb = null;
     }
 
     private void UpdateLocomotion()
@@ -163,10 +276,15 @@ public class MonsterAttackAnimator : MonoBehaviour
         if (_hasAttackSpeedParameter)
             _animator.SetFloat(AttackSpeedHash, speed);
 
+        SetTrigger(entry.trigger);
+    }
+
+    private void SetTrigger(string trigger)
+    {
         if (_networkAnimator != null)
-            _networkAnimator.SetTrigger(entry.trigger);
+            _networkAnimator.SetTrigger(trigger);
         else
-            _animator.SetTrigger(entry.trigger);
+            _animator.SetTrigger(trigger);
     }
 
     private void CacheFloatParameters()

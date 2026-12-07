@@ -47,12 +47,14 @@ public sealed class BugAttack : ScriptableAttack
     private bool _spawnedSworms = false;
 
     private MonsterMovementController _monsterMovement;
+    private MonsterAttackAnimator _attackAnimator;
 
     private StatHolder _statHolder;
 
     public override void OnAttackCreation()
     {
         _monsterMovement = Controller.GetComponent<MonsterMovementController>();
+        _attackAnimator = Controller.GetComponent<MonsterAttackAnimator>();
         _statHolder = Controller.GetComponent<StatHolder>();
     }
 
@@ -76,12 +78,19 @@ public sealed class BugAttack : ScriptableAttack
 
             if (_monsterMovement.ReachedDestination(targetPosition, _maxSpawnDistance))
             {
-                SpawnSworms();
+                Vector3 origin = Controller.transform.position + Vector3.up * _yOffset;
+                if (_attackAnimator != null)
+                {
+                    _monsterMovement.StopMovement();
+                    if (!_attackAnimator.ReadyToRelease(this, out origin))
+                        return;
+                }
+                SpawnSworms(origin);
             }
         }
     }
 
-    private void SpawnSworms()
+    private void SpawnSworms(Vector3 origin)
     {
         if (!IsServer) return;
 
@@ -91,7 +100,7 @@ public sealed class BugAttack : ScriptableAttack
 
         for (int i = 0; i < swormAmount; i++)
         {
-            Vector3 spawnPosition = GetSpawnPosition();
+            Vector3 spawnPosition = origin + Random.onUnitSphere * _spawnRadius;
             BugSworm sworm = null;
 
             if (Probability.IsSuccessful(_randomTargetChance))
@@ -107,13 +116,6 @@ public sealed class BugAttack : ScriptableAttack
         }
 
         _spawnedSworms = true;
-    }
-
-    private Vector3 GetSpawnPosition()
-    {
-        Vector3 position = Controller.transform.position + (Random.onUnitSphere * _spawnRadius);
-        position.y += _yOffset;
-        return position;
     }
 
     public override bool CanUseAttack()
