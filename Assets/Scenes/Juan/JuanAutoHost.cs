@@ -37,7 +37,16 @@ public class JuanAutoHost : MonoBehaviour
 
     private void Start()
     {
-        if (_manager != null && !_manager.IsListening && !_manager.StartHost())
+        if (_manager == null || _manager.IsListening)
+        {
+            return;
+        }
+
+        // readyCheck spawns the tank after the ability choice. An automatic one here would
+        // leave a second, abandoned tank that the monster keeps as its only player.
+        _manager.NetworkConfig.PlayerPrefab = null;
+
+        if (!_manager.StartHost())
         {
             Debug.LogError("[JuanAutoHost] StartHost failed.");
         }
