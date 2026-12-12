@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1206202284128691814}
   - component: {fileID: 944011885856670026}
   - component: {fileID: 8802516514124163412}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4849,7 +4849,7 @@ GameObject:
   - component: {fileID: 4781733492754431829}
   - component: {fileID: -4194840353866862318}
   - component: {fileID: -2001581234698704080}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ElectricBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}

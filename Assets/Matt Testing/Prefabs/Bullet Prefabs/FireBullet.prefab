@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2861368517686549281}
   - component: {fileID: 2861368517701754465}
   - component: {fileID: 2861368517701724097}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4712,7 +4712,7 @@ GameObject:
   - component: {fileID: 2861368517686549283}
   - component: {fileID: 2861368517701754467}
   - component: {fileID: 2861368517701724099}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Spark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9413,7 +9413,7 @@ GameObject:
   - component: {fileID: 2861368517686549285}
   - component: {fileID: 2861368517701754469}
   - component: {fileID: 2861368517701724101}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14230,7 +14230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2861368517686549287}
   - component: {fileID: 2747369396861078373}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FireBall3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14279,7 +14279,7 @@ GameObject:
   - component: {fileID: 2861368517686549289}
   - component: {fileID: 2861368517692983841}
   - component: {fileID: 4008302105298291012}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14400,7 +14400,7 @@ GameObject:
   - component: {fileID: 798247536422342866}
   - component: {fileID: 6560550795242766881}
   - component: {fileID: 8453919660711725852}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19238,7 +19238,7 @@ GameObject:
   - component: {fileID: 4972373917185427468}
   - component: {fileID: -8916607079893409189}
   - component: {fileID: 8842592224822301679}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FireBullet
   m_TagString: Fire
   m_Icon: {fileID: 0}

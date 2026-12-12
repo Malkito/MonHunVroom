@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7551024708712438081}
   - component: {fileID: 5638673706048936165}
   - component: {fileID: 7498783267348431220}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 9109485695562898557}
   - component: {fileID: 3830086239568793998}
   - component: {fileID: 5477159884670709962}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Fire Bullet Pick UP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,6 +287,10 @@ PrefabInstance:
     - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_Name
       value: SingleLine-TextureAlphaBlended
+      objectReference: {fileID: 0}
+    - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 436056, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_LocalScale.x

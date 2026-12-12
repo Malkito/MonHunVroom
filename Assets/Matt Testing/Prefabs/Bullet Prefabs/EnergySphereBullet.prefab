@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 725515936757205735}
   - component: {fileID: 5201999722457973142}
   - component: {fileID: 3490724769501684825}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: EnergySphereBullet
   m_TagString: energySphere
   m_Icon: {fileID: 0}
@@ -255,7 +255,7 @@ GameObject:
   - component: {fileID: 8211876221807518545}
   - component: {fileID: 8211876221826917905}
   - component: {fileID: 8211876221827014577}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ManyRing2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4936,7 +4936,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8211876221807518547}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: DarkBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4974,7 +4974,7 @@ GameObject:
   - component: {fileID: 8211876221807518553}
   - component: {fileID: 8211876221826917913}
   - component: {fileID: 8211876221827014585}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flash2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9675,7 +9675,7 @@ GameObject:
   - component: {fileID: 8211876221807518555}
   - component: {fileID: 8211876221826917915}
   - component: {fileID: 8211876221827014587}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Ring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14376,7 +14376,7 @@ GameObject:
   - component: {fileID: 8211876221807518557}
   - component: {fileID: 8211876221826917917}
   - component: {fileID: 8211876221827014589}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ManyRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19077,7 +19077,7 @@ GameObject:
   - component: {fileID: 8211876221807518559}
   - component: {fileID: 8211876221826917919}
   - component: {fileID: 8211876221827014591}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}

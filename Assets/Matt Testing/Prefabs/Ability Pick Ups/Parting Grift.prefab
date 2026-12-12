@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3896387496710344124}
   - component: {fileID: -533310157639385022}
   - component: {fileID: 8730032746659321123}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Parting Grift
   m_TagString: Untagged
   m_Icon: {fileID: 0}

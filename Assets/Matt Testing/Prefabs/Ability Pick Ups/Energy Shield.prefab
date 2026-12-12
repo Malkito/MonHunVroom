@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -5728017503572669824}
   - component: {fileID: 8094230706056017014}
   - component: {fileID: 1441131690477502706}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Energy Shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowTopMostFoldoutHeaderGroup: 1
-  objToPickUp: {fileID: 11400000, guid: 74fadb185cbecea42b1668f36017680c, type: 2}
+  objToPickUp: {fileID: 0}
   canBePickedUp: 0
   dropped: 0
   playerThatPickedUpUpgrade: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2547891382022328614}
   - component: {fileID: 7392024002290956789}
   - component: {fileID: 2845388105473629632}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Particle System (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4854,7 +4854,7 @@ GameObject:
   - component: {fileID: 8786052869182643690}
   - component: {fileID: 662197274923790375}
   - component: {fileID: 3805886218673271716}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylender
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4965,7 +4965,7 @@ GameObject:
   - component: {fileID: -8368553391965530483}
   - component: {fileID: 8543246458376009753}
   - component: {fileID: 8260492060265085960}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5119,7 +5119,7 @@ GameObject:
   - component: {fileID: 8926765845624012022}
   - component: {fileID: 2813314199114768595}
   - component: {fileID: 3257718544948023581}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}

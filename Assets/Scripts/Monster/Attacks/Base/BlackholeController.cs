@@ -1,3 +1,4 @@
+using LordBreakerX.Attributes;
 using LordBreakerX.Utilities;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,7 +32,8 @@ public class BlackholeController : MonoBehaviour
     private float _playerPullSpeed = 10;
 
     [SerializeField]
-    private LayerMask _playerLayer;
+    [TagDropdown]
+    private string _playerTag = "Player";
 
     private Vector3 _moveDirection;
 
@@ -71,7 +73,7 @@ public class BlackholeController : MonoBehaviour
     {
         if (other.attachedRigidbody == null || _ignoredLayers.Contains(other.gameObject.layer)) return;
 
-        if (_playerLayer.Contains(other.gameObject.layer))
+        if (other.gameObject.CompareTag(_playerTag))
         {
             Rigidbody rigidbody = other.attachedRigidbody;
             rigidbody.transform.position = Vector3.MoveTowards(

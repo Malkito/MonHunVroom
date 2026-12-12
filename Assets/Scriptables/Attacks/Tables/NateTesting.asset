@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _table:
     _weightedEntries:
-    - _value: {fileID: 11400000, guid: 7568ebdb3ae3a0344bef2bc177e754e4, type: 2}
+    - _value: {fileID: 11400000, guid: 3fea172be1dea4b498ff01e2d4303884, type: 2}
       _weight: 1
-    _totalWeight: 1
+    - _value: {fileID: 11400000, guid: 49649795fdf7b604eaa6399dab698081, type: 2}
+      _weight: 50
+    _totalWeight: 51

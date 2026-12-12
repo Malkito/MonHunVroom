@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7560855586954723174}
   - component: {fileID: -536420619345897838}
   - component: {fileID: 21143053101039203}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RepulsionCannon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 3750553307811767881}
   - component: {fileID: 7219903592056944029}
   - component: {fileID: 2657564849003221213}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,7 @@ GameObject:
   - component: {fileID: 2465295857903137094}
   - component: {fileID: 7518392117201854297}
   - component: {fileID: 8224220484166063927}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +291,7 @@ GameObject:
   - component: {fileID: 592731661876652802}
   - component: {fileID: 3445421514719343822}
   - component: {fileID: 2907175765568561670}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -377,7 +377,7 @@ GameObject:
   - component: {fileID: 311416056664856367}
   - component: {fileID: 6163529398046259339}
   - component: {fileID: 8901243940387948419}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -463,7 +463,7 @@ GameObject:
   - component: {fileID: 4288423663809098087}
   - component: {fileID: 8449872028412321208}
   - component: {fileID: 897919485068011171}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -549,7 +549,7 @@ GameObject:
   - component: {fileID: 8190643451430879231}
   - component: {fileID: 374620533235862495}
   - component: {fileID: 5189123951514592005}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -635,7 +635,7 @@ GameObject:
   - component: {fileID: 7012105943784044483}
   - component: {fileID: 3832343217234030209}
   - component: {fileID: 1847682045346999519}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -721,7 +721,7 @@ GameObject:
   - component: {fileID: 1868127430269606888}
   - component: {fileID: 505680576128950061}
   - component: {fileID: 8901786321628989116}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -842,7 +842,7 @@ GameObject:
   - component: {fileID: 827183224663797809}
   - component: {fileID: 8645482324875233540}
   - component: {fileID: 4055886927278257771}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Arrows Green (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -928,6 +928,10 @@ PrefabInstance:
     - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_Name
       value: SingleLine-TextureAlphaBlended
+      objectReference: {fileID: 0}
+    - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 436056, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_LocalScale.x
