@@ -90,7 +90,7 @@ public sealed class DeathBomb : ScriptableAttack
     {
         if (_exploding) return;
 
-        Vector3 targetPosition = Target.GetPosition();
+        Vector3 targetPosition = TargetPosition;
 
         if (_movement.ReachedDestination(targetPosition, _reachedDistance))
         {

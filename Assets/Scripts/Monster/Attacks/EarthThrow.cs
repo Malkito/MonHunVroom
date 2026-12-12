@@ -39,7 +39,7 @@ public sealed class EarthThrow : ScriptableAttack
 
     public override void OnAttackUpdate()
     {
-        Vector3 targetPosition = Target.GetPosition();
+        Vector3 targetPosition = TargetPosition;
 
         if (_monsterMovement.ReachedDestination(targetPosition, _maxThrowDistance))
         {

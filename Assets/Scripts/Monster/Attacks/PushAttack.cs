@@ -30,7 +30,7 @@ public sealed class PushAttack : ScriptableAttack
 
     public override bool CanUseAttack()
     {
-        return base.CanUseAttack() && Target.IsTargettingObject;
+        return base.CanUseAttack() && Target != null;
     }
 
     public override bool HasAttackFinished()
@@ -50,7 +50,7 @@ public sealed class PushAttack : ScriptableAttack
     {
         if (!_pushedObject)
         {
-            Vector3 targetPosition = Target.GetPosition();
+            Vector3 targetPosition = TargetPosition;
             _monsterMovement.ChangeDestination(targetPosition);
 
             if (_monsterMovement.ReachedDestination(targetPosition, _maxPushDistance))
@@ -64,16 +64,16 @@ public sealed class PushAttack : ScriptableAttack
     {
         _pushedObject = true;
 
-        Rigidbody targetRigidBody = Target.Object.GetComponent<Rigidbody>();
+        Rigidbody targetRigidBody = Target.GetComponent<Rigidbody>();
 
-        Vector3 pushDirection = (Target.GetPosition() - Position).normalized;
+        Vector3 pushDirection = (TargetPosition - Position).normalized;
 
         if (targetRigidBody != null)
         {
             targetRigidBody.AddForce(_pushForce * targetRigidBody.mass * pushDirection, ForceMode.Force);
         }
 
-        dealDamage targetHealth = Target.Object.GetComponent<dealDamage>();
+        dealDamage targetHealth = Target.GetComponent<dealDamage>();
         if (targetHealth != null)
         {
             targetHealth.dealDamage(_pushDamage, Color.red, Controller.gameObject);

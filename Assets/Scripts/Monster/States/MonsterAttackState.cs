@@ -55,7 +55,11 @@ public class MonsterAttackState : MonsterState
 
     public override void OnUpdate()
     {
-        if (AttackHandler.IsAttacking || !IsServer) return;
+        if (!IsServer) return;
+
+        AttackHandler.UpdateNextTarget(_playerAttackChance);
+
+        if (AttackHandler.IsAttacking) return;
 
         _attacksCompleted++;
 
@@ -65,9 +69,7 @@ public class MonsterAttackState : MonsterState
         }
         else
         {
-            AttackHandler.UpdateTarget(_playerAttackChance);
-
-            if (!AttackHandler.Target.IsTargettingObject)
+            if (AttackHandler.CurrentTarget == null)
             {
                 Machine.ChangeState(_wanderState);
             }

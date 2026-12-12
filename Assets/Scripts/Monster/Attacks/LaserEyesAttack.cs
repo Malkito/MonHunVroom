@@ -46,7 +46,7 @@ public sealed class LaserEyesAttack : ScriptableAttack
         _monsterMovement = Controller.GetComponent<MonsterMovementController>();
         _attackTimer = new Timer(_attackRate, () =>
         {
-            _monsterAttack.ShootLaser(_laser, Target.GetCenteredPosition());
+            _monsterAttack.ShootLaser(_laser, TargetPosition);
         });
     }
 
@@ -61,7 +61,7 @@ public sealed class LaserEyesAttack : ScriptableAttack
     }
     public override void OnAttackUpdate()
     {
-        Vector3 targetPosition = Target.GetPosition();
+        Vector3 targetPosition = TargetPosition;
 
         if (!_monsterMovement.ReachedDestination(targetPosition, _attackDistance) || IsBehindObject())
         {
@@ -96,7 +96,7 @@ public sealed class LaserEyesAttack : ScriptableAttack
 
     public bool IsBehindObject()
     {
-        Vector3 directionToTarget = (Target.GetPosition() - _monsterAttack.transform.position).normalized;
+        Vector3 directionToTarget = (TargetPosition - _monsterAttack.transform.position).normalized;
         float dot = Vector3.Dot(_monsterAttack.transform.forward, directionToTarget);
         return dot < 0;
     }

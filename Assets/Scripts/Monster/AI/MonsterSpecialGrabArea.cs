@@ -49,7 +49,7 @@ public class MonsterSpecialGrabArea : MonoBehaviour
         {
             _times[otherTransform] = _timeUntilGrab;
 
-            _attackController.SetTarget(otherTransform);
+            _attackController.SetNextTarget(otherTransform);
             _stateMachine.ChangeState(_specialGrabState);
         }
     }

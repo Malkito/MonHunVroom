@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace LordBreakerX.AttackSystem
 {
@@ -11,50 +12,58 @@ namespace LordBreakerX.AttackSystem
     {
         #region Variables
 
+        [Header("Targetting")]
         [SerializeField]
-        [Min(1)]
-        private float _respawnAttackCooldown = 15;
-
-        [SerializeField]
-        private float _randomAttackRadius;
-
-        [SerializeField]
-        private ScriptableAttackTable _attackTable;
-
-        [SerializeField]
-        private LayerMask _ignoreLayers;
+        [Min(0)]
+        private float _attackPlayerCooldown = 15f;
 
         [SerializeField]
         [TagDropdown]
-        private string _mainStructureTag;
+        private string _criticalStructureTag;
+
+        [SerializeField]
+        private LayerMask _ignoredLayers;
+
+        [Header("Attacks")]
+        [SerializeField]
+        private ScriptableAttackTable _attackTable;
+
+        [Header("Events")]
+        [SerializeField]
+        private UnityEvent<ScriptableAttack> _attackStarted = new UnityEvent<ScriptableAttack>();
+
+        [SerializeField]
+        private UnityEvent<ScriptableAttack> _attackStopped = new UnityEvent<ScriptableAttack>();
 
         private ScriptableAttack _activeAttack;
+
+        private Transform _currentTarget;
+
+        private Transform _nextTarget;
+
+        private Transform _criticalStructure;
 
         private List<Transform> _attackablePlayers = new List<Transform>();
 
         private List<PlayerAttackCooldown> _playersInCooldown = new List<PlayerAttackCooldown>();
 
-        private Transform _mainStructureTransform;
-
         #endregion
 
         #region Properties
 
-        public float RandomAttackRadius => _randomAttackRadius;
-
         public bool IsAttacking => _activeAttack != null;
 
-        public ScriptableAttack ActiveAttack => _activeAttack;
+        public bool ActiveAttack => _activeAttack;
 
-        public event System.Action<ScriptableAttack> AttackStarted;
+        public LayerMask IgnoredLayers => _ignoredLayers;
 
-        public event System.Action<ScriptableAttack> AttackStopped;
+        public Transform CurrentTarget => _currentTarget;
 
-        public LayerMask IgnoredLayers => _ignoreLayers;
+        public Transform NextTarget => _nextTarget;
 
-        public AttackTarget Target { get; private set; }
+        public UnityEvent<ScriptableAttack> AttackStarted { get => _attackStarted; set => _attackStarted = value; }
 
-        public AttackTarget NextTarget { get; private set; }
+        public UnityEvent<ScriptableAttack> AttackStopped { get => _attackStopped; set => _attackStopped = value; }
 
         #endregion
 
@@ -89,11 +98,11 @@ namespace LordBreakerX.AttackSystem
             ScriptableAttackTable table = _attackTable.Clone(this);
             _attackTable = table;
 
-            GameObject mainStructure = GameObject.FindGameObjectWithTag(_mainStructureTag);
+            GameObject mainStructure = GameObject.FindGameObjectWithTag(_criticalStructureTag);
 
             if (mainStructure != null)
             {
-                _mainStructureTransform = mainStructure.transform;
+                _criticalStructure = mainStructure.transform;
             }
         }
 
@@ -107,6 +116,10 @@ namespace LordBreakerX.AttackSystem
                     StopAttack();
                 else
                     _activeAttack.OnAttackUpdate();
+            }
+            else if (_nextTarget != null)
+            {
+                _currentTarget = _nextTarget;
             }
 
             if (_playersInCooldown.Count > 0)
@@ -162,27 +175,27 @@ namespace LordBreakerX.AttackSystem
             AttackStarted?.Invoke(_activeAttack);
         }
 
-        public void SetTarget(Transform target)
+        public void SetNextTarget(Transform target)
         {
-            Target = new AttackTarget(target, transform.position);
+            _nextTarget = target;
         }
 
-        public void UpdateTarget(float playerAttackChance = 70)
+        public void UpdateNextTarget(float playerAttackChance = 70)
         {
             if (_attackablePlayers.Count > 0 && Probability.IsSuccessful(playerAttackChance))
             {
                 int playerIndex = Random.Range(0, _attackablePlayers.Count);
                 Transform playerTransform = _attackablePlayers[playerIndex];
 
-                Target = new AttackTarget(playerTransform);
+                _nextTarget = playerTransform;
             }
-            else if (_mainStructureTransform != null)
+            else if (_criticalStructure != null)
             {
-                Target = new AttackTarget(_mainStructureTransform);
+                _nextTarget = _criticalStructure;
             }
             else
             {
-                Target = TargetUtility.GetRandomTarget<dealDamage>(this);
+                _nextTarget = TargetUtility.GetRandomTarget<dealDamage>(this).TargetTransform;
             }
         }
 
@@ -249,11 +262,17 @@ namespace LordBreakerX.AttackSystem
             if (_playersInCooldown.Contains(cooldown))
                 _playersInCooldown.Remove(cooldown);
 
-            _playersInCooldown.Add(new PlayerAttackCooldown(playerTransform, _respawnAttackCooldown));
+            _playersInCooldown.Add(new PlayerAttackCooldown(playerTransform, _attackPlayerCooldown));
 
-            if (IsAttacking && Target.TargetTransform == playerTransform)
+            if (IsAttacking && _currentTarget == playerTransform)
             {
                 StopAttack();
+                _currentTarget = null;
+            }
+
+            if (_nextTarget == playerTransform)
+            {
+                _nextTarget = null;
             }
         }
 

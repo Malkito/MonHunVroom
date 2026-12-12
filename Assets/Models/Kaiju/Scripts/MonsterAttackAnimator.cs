@@ -56,14 +56,14 @@ public class MonsterAttackAnimator : MonoBehaviour
 
     private void OnEnable()
     {
-        _attackController.AttackStarted += HandleStarted;
-        _attackController.AttackStopped += HandleStopped;
+        _attackController.AttackStarted.AddListener(HandleStarted);
+        _attackController.AttackStopped.AddListener(HandleStopped);
     }
 
     private void OnDisable()
     {
-        _attackController.AttackStarted -= HandleStarted;
-        _attackController.AttackStopped -= HandleStopped;
+        _attackController.AttackStarted.RemoveListener(HandleStarted);
+        _attackController.AttackStopped.RemoveListener(HandleStopped);
     }
 
     private void HandleStarted(ScriptableAttack attack)

@@ -33,9 +33,9 @@ public class SpecialGrabAttack : ScriptableAttack
         _grabObject = false;
         _positionTarget = TargetUtility.GetRandomTarget<dealDamage>(Controller.transform.position, _throwRadius, Controller.IgnoredLayers);
 
-        if (Target.IsTargettingObject)
+        if (Target != null)
         {
-            Target.TargetTransform.position = _monsterAttack.ThrowPoint.position;
+            Target.position = _monsterAttack.ThrowPoint.position;
         }
     }
 
@@ -45,17 +45,17 @@ public class SpecialGrabAttack : ScriptableAttack
 
         if (!_grabObject)
         {
-            Target.TargetTransform.position = _monsterAttack.ThrowPoint.position;
+            Target.position = _monsterAttack.ThrowPoint.position;
             _grabObject = true;
         }
         else if (_monsterMovement.ReachedDestination(finalPosition, _maxThrowDistance))
         {
             _monsterMovement.StopMovement();
-            ThrowObject(Target.GetPosition(), finalPosition);
+            ThrowObject(TargetPosition, finalPosition);
         }
-        else if (Target.IsTargettingObject)
+        else if (Target != null)
         {
-            Target.TargetTransform.position = _monsterAttack.ThrowPoint.position;
+            Target.position = _monsterAttack.ThrowPoint.position;
             _monsterMovement.ChangeDestination(finalPosition);
         }
     }
@@ -65,9 +65,9 @@ public class SpecialGrabAttack : ScriptableAttack
         Vector3 direction = finalPosition - startPosition;
         float distance = Vector3.Distance(startPosition, finalPosition);
 
-        if (Target.IsTargettingObject)
+        if (Target != null)
         {
-            Rigidbody rigidbody = Target.Object.GetComponent<Rigidbody>();
+            Rigidbody rigidbody = Target.GetComponent<Rigidbody>();
             rigidbody.AddForce(distance * rigidbody.mass * direction, ForceMode.Force);
         }
 

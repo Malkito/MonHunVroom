@@ -18,7 +18,18 @@ namespace LordBreakerX.AttackSystem
 
         public float StartAttackRange { get => _startAttackDistance; }
 
-        protected AttackTarget Target { get => Controller.Target; }
+        protected Transform Target { get => Controller.CurrentTarget; }
+
+        protected Vector3 TargetPosition 
+        {   get 
+            {
+                if (Controller == null || Controller.CurrentTarget == null)
+                {
+                    return Vector3.zero;
+                }
+                else return Controller.CurrentTarget.position;
+            } 
+        }
         protected Vector3 Position { get => Controller.transform.position; }
 
         protected LayerMask IgnoredLayers { get => Controller.IgnoredLayers; }
@@ -42,7 +53,7 @@ namespace LordBreakerX.AttackSystem
         public virtual bool CanUseAttack()
         {
             Vector3 controllerPosition = Controller.transform.position;
-            Vector3 targetPosition = Target.GetPosition();
+            Vector3 targetPosition = TargetPosition;
 
             controllerPosition.y = 0;
             targetPosition.y = 0;
@@ -54,7 +65,7 @@ namespace LordBreakerX.AttackSystem
         public virtual bool HasAttackFinished()
         {
             Vector3 controllerPosition = Controller.transform.position;
-            Vector3 targetPosition = Target.GetPosition();
+            Vector3 targetPosition = TargetPosition;
 
             controllerPosition.y = 0;
             targetPosition.y = 0;

@@ -48,7 +48,7 @@ public class BugSworm : NetworkBehaviour
     public float Speed { get; private set; }
 
     private Vector3 _targetOffset;
-    private AttackTarget _target;
+    private Transform _target;
 
     private void OnValidate()
     {
@@ -82,7 +82,7 @@ public class BugSworm : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Vector3 targetPosition = _target.GetCenteredPosition() + _targetOffset;
+        Vector3 targetPosition = _target.position + _targetOffset;
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, Speed * Time.deltaTime);
 
         if (AtTarget())
@@ -90,9 +90,9 @@ public class BugSworm : NetworkBehaviour
             UpdateTargetOffset();
         }
 
-        if (!_target.IsTargettingObject)
+        if (_target == null)
         {
-            _target = TargetUtility.GetRandomTarget<dealDamage>(transform.position, _randomTargetRadius, _ignoredLayers);
+            _target = TargetUtility.GetRandomTarget<dealDamage>(transform.position, _randomTargetRadius, _ignoredLayers).TargetTransform;
         } 
     }
 
@@ -115,7 +115,7 @@ public class BugSworm : NetworkBehaviour
         }
     }
 
-    public static BugSworm SpawnSworm(BugSworm swormPrefab, float damage, Vector3 spawnPosition, AttackTarget target)
+    public static BugSworm SpawnSworm(BugSworm swormPrefab, float damage, Vector3 spawnPosition, Transform target)
     {
         BugSworm sworm = Instantiate(swormPrefab, spawnPosition, Quaternion.identity);
         sworm._target = target;
@@ -132,7 +132,7 @@ public class BugSworm : NetworkBehaviour
 
     private bool AtTarget(float maxDistance = 0.2f)
     {
-        Vector3 targetPosition = _target.GetCenteredPosition() + _targetOffset;
+        Vector3 targetPosition = _target.position + _targetOffset;
         return Vector3.Distance(transform.position, targetPosition) <= maxDistance;
     }
 }

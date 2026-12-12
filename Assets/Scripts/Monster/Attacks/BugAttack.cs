@@ -71,7 +71,7 @@ public sealed class BugAttack : ScriptableAttack
     {
         if (!_spawnedSworms)
         {
-            Vector3 targetPosition = Target.GetPosition();
+            Vector3 targetPosition = TargetPosition;
             _monsterMovement.ChangeDestination(targetPosition);
 
             if (_monsterMovement.ReachedDestination(targetPosition, _maxSpawnDistance))
@@ -96,7 +96,7 @@ public sealed class BugAttack : ScriptableAttack
 
             if (Probability.IsSuccessful(_randomTargetChance))
             {
-                AttackTarget randomTarget = TargetUtility.GetRandomTarget<dealDamage>(Position, _targetRadius, Controller.IgnoredLayers);
+                Transform randomTarget = TargetUtility.GetRandomTarget<dealDamage>(Position, _targetRadius, Controller.IgnoredLayers).TargetTransform;
                 sworm = BugSworm.SpawnSworm(_swormPrefab, damage, spawnPosition, randomTarget);
             }
             else

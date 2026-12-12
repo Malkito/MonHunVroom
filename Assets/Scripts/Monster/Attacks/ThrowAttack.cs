@@ -16,9 +16,9 @@ public sealed class ThrowAttack : ScriptableAttack
     [SerializeField]
     private float _maxPickupDistance = 100f;
 
-    private AttackTarget _thrownTarget;
+    private Transform _thrownTarget;
 
-    private AttackTarget _positionTarget;
+    private Transform _positionTarget;
 
     private bool _reachedObject = false;
     private bool _thrownedObject = false;
@@ -44,22 +44,22 @@ public sealed class ThrowAttack : ScriptableAttack
         _reachedObject = false;
         _thrownedObject = false;
 
-        if (Target.IsTargettingObject && Probability.IsSuccessful(_throwTargetChance))
+        if (Target != null && Probability.IsSuccessful(_throwTargetChance))
         {
             _thrownTarget = Target;
-            _positionTarget = TargetUtility.GetRandomTarget<dealDamage>(Controller);
+            _positionTarget = TargetUtility.GetRandomTarget<dealDamage>(Controller).TargetTransform;
         }
         else
         {
             _positionTarget = Target;
-            _thrownTarget = TargetUtility.GetRandomTarget<dealDamage>(Controller);
+            _thrownTarget = TargetUtility.GetRandomTarget<dealDamage>(Controller).TargetTransform;
         }
     }
 
     public override void OnAttackUpdate()
     {
-        Vector3 throwObjectPosition = _thrownTarget.GetPosition();
-        Vector3 finalPosition = _positionTarget.GetPosition();
+        Vector3 throwObjectPosition = _thrownTarget.position;
+        Vector3 finalPosition = _positionTarget.position;
 
         if (_reachedObject)
         {
@@ -68,10 +68,10 @@ public sealed class ThrowAttack : ScriptableAttack
                 _monsterMovement.StopMovement();
                 ThrowObject(throwObjectPosition, finalPosition);
             }
-            else if (_thrownTarget.IsTargettingObject)
+            else if (_thrownTarget != null)
             {
                 _monsterMovement.ChangeDestination(finalPosition);
-                _thrownTarget.Object.transform.position = _monsterAttack.ThrowPoint.position;
+                _thrownTarget.position = _monsterAttack.ThrowPoint.position;
             }
         }
         else
@@ -86,9 +86,9 @@ public sealed class ThrowAttack : ScriptableAttack
         Vector3 direction = finalPosition - startPosition;
         float distance = Vector3.Distance(startPosition, finalPosition);
 
-        if (_thrownTarget.IsTargettingObject)
+        if (_thrownTarget != null)
         {
-            Rigidbody rigidbody = _thrownTarget.Object.GetComponent<Rigidbody>();
+            Rigidbody rigidbody = _thrownTarget.GetComponent<Rigidbody>();
             rigidbody.AddForce(distance * rigidbody.mass * direction, ForceMode.Force);
         }
 
@@ -97,6 +97,6 @@ public sealed class ThrowAttack : ScriptableAttack
 
     public override bool HasAttackFinished()
     {
-        return base.HasAttackFinished() || ((_reachedObject && _thrownedObject) || !_thrownTarget.IsTargettingObject);
+        return base.HasAttackFinished() || ((_reachedObject && _thrownedObject) || _thrownTarget != null);
     }
 }

@@ -55,9 +55,9 @@ public sealed class StompAttack : ScriptableAttack
 
     public override void OnAttackUpdate()
     {
-        _monsterMovement.ChangeDestination(Target.GetPosition());
+        _monsterMovement.ChangeDestination(TargetPosition);
 
-        Vector3 targetPosition = Target.GetPosition();
+        Vector3 targetPosition = TargetPosition;
 
         if (_monsterMovement.ReachedDestination(targetPosition, _maxStompDistance))
         {

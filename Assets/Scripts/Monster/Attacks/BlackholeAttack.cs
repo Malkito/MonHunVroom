@@ -60,7 +60,7 @@ public sealed class BlackholeAttack : ScriptableAttack
     {
         if (!_spawnedBlackhole)
         {
-            Vector3 targetPosition = Target.GetPosition();
+            Vector3 targetPosition = TargetPosition;
             _monsterMovement.ChangeDestination(targetPosition);
 
             if (_monsterMovement.ReachedDestination(targetPosition, _maxAttackDistance))
