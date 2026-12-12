@@ -77,7 +77,7 @@ public class UpgradeManager : NetworkBehaviour
             return;
 
         clientsWhoSelected.Clear();
-        sharedSpawnPool.Clear();
+        //sharedSpawnPool.Clear();
         upgradeSelected = false;
         for (int i = 0; i < amountOfUpgradesToBeAvailable; i++)
             availableUpgradeIndexes[i] = Random.Range(0, entireUpgradePool.Length);

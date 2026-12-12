@@ -3,7 +3,82 @@ guid: 9c868dfa518b88d4e8814328ad35eaff
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material
+    second: {fileID: 2100000, guid: 30c6456da69ad704f8bc3bcb4160b590, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.001
+    second: {fileID: 2100000, guid: f316347529930bc4c91cb8ea2185ebdc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cloth
+    second: {fileID: 2100000, guid: 93c53422b1e687b4a913f2c1f93885ee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cloth.001
+    second: {fileID: 2100000, guid: 9228f53067a5add4bac3d707dd71121e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron_01
+    second: {fileID: 2100000, guid: ba775aa31e8727744977e5d56be245dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron_01.001
+    second: {fileID: 2100000, guid: a7118f03a223d4b4990429b096e97b28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron_01.002
+    second: {fileID: 2100000, guid: 7afe2a85c3ca9e84f978e232d9325e14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron_01.003
+    second: {fileID: 2100000, guid: 0f382cfde96c5c44d955a6ea68d6b045, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: iron_01.004
+    second: {fileID: 2100000, guid: 02d4844041d074c4e917d251bd8a49fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_01
+    second: {fileID: 2100000, guid: 84f23db598a139e45b4bbe89398ca304, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_01.001
+    second: {fileID: 2100000, guid: 68b215ca30aad0240a29607662a461d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_01.002
+    second: {fileID: 2100000, guid: cfc4f5f21b482054486456d6aaff05f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_01.003
+    second: {fileID: 2100000, guid: 0ce6c7a02fbdca54e9a5198d15d1543f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_02
+    second: {fileID: 2100000, guid: 714bb4e1150d52944bd54cfaf0250f5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood_02.001
+    second: {fileID: 2100000, guid: 7b7f40743454f88469395eb5663ba226, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
