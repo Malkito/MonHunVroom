@@ -50,7 +50,7 @@ public class speedBoost : NetworkBehaviour
         TrialBaseSize = Trials[0].widthMultiplier;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         boostUi.value = currentboost;
 
@@ -73,6 +73,7 @@ public class speedBoost : NetworkBehaviour
 
         }
     }
+
 
 
 

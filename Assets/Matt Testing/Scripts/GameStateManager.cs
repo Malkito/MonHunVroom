@@ -123,14 +123,9 @@ public class GameStateManager : NetworkBehaviour
 
     private void ResetScene()
     {
-        if (SceneManager.GetActiveScene().name == Loader.Scene.TronGameScene.ToString())
-        {
-            Loader.LoadNetwork(Loader.Scene.TronGameScene);
-        }
-        else if (SceneManager.GetActiveScene().name == Loader.Scene.FantasyGameScene.ToString())
-        {
-            Loader.LoadNetwork(Loader.Scene.FantasyGameScene);
-        }
+        NetworkManager.Singleton.Shutdown();
+        Loader.load(Loader.Scene.MainMenu);
+
     }
 
     [ClientRpc]
