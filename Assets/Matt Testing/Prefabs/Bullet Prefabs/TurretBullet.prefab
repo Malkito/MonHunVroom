@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 495791370891123973}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: BarrelEnd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 365560651980260725}
   - component: {fileID: 7272897629143130747}
   - component: {fileID: 2919141156649347170}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 2335536241059102961}
   - component: {fileID: 1285683140719900570}
   - component: {fileID: 6610505296699448965}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +214,7 @@ GameObject:
   - component: {fileID: 4518702428813474127}
   - component: {fileID: 5430642041369824008}
   - component: {fileID: 7007574981477953656}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -300,7 +300,7 @@ GameObject:
   - component: {fileID: 3946771280258246049}
   - component: {fileID: 2676644162700549613}
   - component: {fileID: 2324301847254892851}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -386,7 +386,7 @@ GameObject:
   - component: {fileID: 2047023219346748544}
   - component: {fileID: 7362606012025726977}
   - component: {fileID: 6963450606468274766}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -472,7 +472,7 @@ GameObject:
   - component: {fileID: 2275733866669619506}
   - component: {fileID: 5478159726025033442}
   - component: {fileID: 4291731102915237465}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -561,7 +561,7 @@ GameObject:
   - component: {fileID: -2889047302028425825}
   - component: {fileID: 5695235034296093576}
   - component: {fileID: -66503015405270582}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: TurretBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -746,7 +746,7 @@ GameObject:
   - component: {fileID: 2770444891176643047}
   - component: {fileID: 3706785515670803418}
   - component: {fileID: 3609835392893161375}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cylinder (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

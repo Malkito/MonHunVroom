@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5146398623168410928}
   - component: {fileID: 5146398623187808368}
   - component: {fileID: 5146398623187765712}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flash2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4712,7 +4712,7 @@ GameObject:
   - component: {fileID: 5146398623168410930}
   - component: {fileID: 5146398623187808370}
   - component: {fileID: 5146398623187765714}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9413,7 +9413,7 @@ GameObject:
   - component: {fileID: 5146398623168410932}
   - component: {fileID: 5146398623187808372}
   - component: {fileID: 5146398623187765716}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14094,7 +14094,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5146398623168410934}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14135,7 +14135,7 @@ GameObject:
   - component: {fileID: 8494352272647936155}
   - component: {fileID: 2358364002334082206}
   - component: {fileID: 7801221823002856251}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: MainBulletPrefab
   m_TagString: Bullet
   m_Icon: {fileID: 0}

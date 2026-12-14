@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4852234411369836878}
   - component: {fileID: -6665541960770869442}
   - component: {fileID: 6958599462491021259}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Enerygy Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 435687698062704674}
   - component: {fileID: 298971977520831018}
   - component: {fileID: 3297432997819500637}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,6 +287,10 @@ PrefabInstance:
     - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_Name
       value: SingleLine-TextureAlphaBlended
+      objectReference: {fileID: 0}
+    - target: {fileID: 122648, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
+      propertyPath: m_Layer
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 436056, guid: 6ffb6552b370d4049ada03898e7874ae, type: 3}
       propertyPath: m_LocalScale.x

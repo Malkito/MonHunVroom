@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6451493559712478644}
   - component: {fileID: 5304126852204498583}
   - component: {fileID: 5983086850275135387}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Sworm
   m_TagString: Untagged
   m_Icon: {fileID: 0}

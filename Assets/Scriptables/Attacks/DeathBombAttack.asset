@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _startAttackDistance: 1000
   _stopAttackDistance: 1000.01
-  _explosionRadius: 50
+  _explosionRadius: 150
   _reachedTargetPercentage: 50
   _timeBeforeExplosion: 5
   _healthPercentageThreshold: 25

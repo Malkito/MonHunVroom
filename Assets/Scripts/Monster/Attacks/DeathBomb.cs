@@ -56,6 +56,8 @@ public sealed class DeathBomb : ScriptableAttack
 
     private bool _exploding;
 
+    private bool _startedExploding;
+
     private Timer _explodeTimer;
 
     public override void OnAttackCreation()
@@ -73,10 +75,14 @@ public sealed class DeathBomb : ScriptableAttack
         base.OnAttackStarted();
 
         _attackComplete = false;
+        _startedExploding = false;
+
         _reachedDistance = Percentage.MapToNumber(_reachedTargetPercentage, 0, _explosionRadius);
         _explodeTimer.Reset();
 
         _maxDamage = _statHolder.GetFloat("Bomb-Damage");
+
+        Debug.Log("MD: " + _maxDamage);
     }
 
     public override void OnAttackStopped()
@@ -92,12 +98,16 @@ public sealed class DeathBomb : ScriptableAttack
 
         Vector3 targetPosition = Target.GetPosition();
 
-        if (_movement.ReachedDestination(targetPosition, _reachedDistance))
+        if (_startedExploding)
         {
             _movement.StopMovement();
             _movement.UpdateWalkAnimation(false);
             _explodeTimer.Update();
+        }
+        else if (_movement.ReachedDestination(targetPosition, _reachedDistance))
+        {
             _deathEffect.GetOrCreateInstance(Controller.transform).Play();
+            _startedExploding = true;
         }
         else
         {

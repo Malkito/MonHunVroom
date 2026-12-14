@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8180742134288136145}
   - component: {fileID: 7567412661496306937}
   - component: {fileID: 7217425919509958753}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: RailGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}

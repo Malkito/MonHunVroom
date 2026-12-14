@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3788436811222379824}
   - component: {fileID: 1210584199907845099}
   - component: {fileID: 943555206496093330}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: PartingGift
   m_TagString: Untagged
   m_Icon: {fileID: 0}

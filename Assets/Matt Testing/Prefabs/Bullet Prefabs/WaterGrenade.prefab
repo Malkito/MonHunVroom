@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -716945862107000488}
   - component: {fileID: 722044992035543828}
   - component: {fileID: 1941925654198201271}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: WaterGrenade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -247,7 +247,7 @@ GameObject:
   - component: {fileID: 4883733100333863825}
   - component: {fileID: 4883733100340003479}
   - component: {fileID: 3916350811265522990}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Point light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -367,7 +367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4883733100333863827}
   - component: {fileID: 4779307694627340817}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: FantasySun2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -415,7 +415,7 @@ GameObject:
   - component: {fileID: 4883733100333863829}
   - component: {fileID: 4883733100315514581}
   - component: {fileID: 4883733100315422581}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5188,7 +5188,7 @@ GameObject:
   - component: {fileID: 4883733100333863831}
   - component: {fileID: 4883733100315514583}
   - component: {fileID: 4883733100315422583}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Light2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
