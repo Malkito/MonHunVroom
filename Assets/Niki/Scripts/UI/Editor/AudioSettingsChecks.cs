@@ -18,6 +18,7 @@ public static class AudioSettingsChecks
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Run audio settings checks outside Play mode.");
 
+        CheckSceneMusicRouting();
         var sliderPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(SliderPath);
         Require(sliderPrefab != null, "Shared slider prefab is missing.");
         var canonical = sliderPrefab.GetComponent<Slider>();
@@ -114,6 +115,34 @@ public static class AudioSettingsChecks
         return "PASS: shared slider references, all six volume controls, sensitivity reference, saved values, independent changes, disable/reopen lifecycle, and no missing scripts. User preferences restored.";
     }
 
+    public static string CheckSceneMusicRouting()
+    {
+        foreach (string path in new[] {
+            "Assets/Scenes/GAME SCENES/FantasyGameScene.unity",
+            "Assets/Scenes/GAME SCENES/TronGameScene.unity" })
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(path);
+            try
+            {
+                var players = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<backgroundMusicPlayer>(true)).ToArray();
+                Require(players.Length == 1, path + ": expected exactly one background music player.");
+                var player = players[0];
+                Require(player.GetComponent<AudioSource>() == null,
+                    path + ": legacy Soundtrack AudioSource bypasses the Music volume control.");
+                var entity = new SerializedObject(player).FindProperty("BGM._entity").objectReferenceValue;
+                Require(entity != null, path + ": background music entity is missing.");
+                var category = new SerializedObject(entity).FindProperty("<AudioType>k__BackingField");
+                Require(category != null && category.intValue == (int)BroAudioType.Music,
+                    path + ": background music must use the Music category.");
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+        return "PASS: Fantasy and Tron music use the Music category without a legacy AudioSource.";
+    }
     private static Dictionary<BroAudioType, Slider> ReadBindings(AudioSettingsController controller)
     {
         var s = new SerializedObject(controller);
