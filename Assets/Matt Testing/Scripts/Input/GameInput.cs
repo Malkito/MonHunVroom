@@ -38,7 +38,13 @@ public class GameInput : MonoBehaviour
         {
             instance = null;
         }
-        playerInputActions?.Dispose();
+        if (playerInputActions != null)
+        {
+            playerInputActions.Disable();
+            playerInputActions.Dispose();
+            playerInputActions = null;
+            OptionsAction = null;
+        }
     }
 
 

@@ -45,18 +45,13 @@ public class readyCheck : NetworkBehaviour
         UpdateButtonLabel();
     }
 
-    private void Start()
-    {
-        for (int i = 0; i < NetworkManager.Singleton.ConnectedClientsList.Count && i < readyCheckImages.Length; i++)
-            readyCheckImages[i].gameObject.SetActive(true);
-
-        GameStateManager.Instance.setNewState(GameStateManager.State.WaitingToStart);
-    }
-
     public NetworkList<ReadyEntry> Roster => roster;
 
     public override void OnNetworkSpawn()
     {
+        for (int i = 0; i < NetworkManager.ConnectedClientsIds.Count && i < readyCheckImages.Length; i++)
+            readyCheckImages[i].gameObject.SetActive(true);
+
         if (IsServer)
         {
             foreach (ulong id in NetworkManager.ConnectedClientsIds)
@@ -119,7 +114,7 @@ public class readyCheck : NetworkBehaviour
 
     private void Update()
     {
-        if (IsSpawned && !ready && GameInput.instance.getJumpInput())
+        if (IsSpawned && !ready && GameInput.instance != null && GameInput.instance.getJumpInput())
             ReadyPressed();
     }
 

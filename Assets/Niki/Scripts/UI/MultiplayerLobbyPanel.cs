@@ -35,6 +35,7 @@ namespace CupOHappiness.UI
         [SerializeField] private Transform playerContent;
         [SerializeField] private LobbyPlayerRow playerRowPrefab;
         [SerializeField] private GameObject levelSelect;
+        [SerializeField] private GameObject startGameButton;
         private readonly Dictionary<string, LobbyPlayerRow> rows = new();
         private bool joining;
         private bool savingName;
@@ -44,6 +45,11 @@ namespace CupOHappiness.UI
         {
             Fit();
             if (!Application.isPlaying) return;
+            if (!startGameButton)
+                startGameButton = GetComponentsInChildren<Button>(true)
+                    .FirstOrDefault(button => button.name == "StartGame")?.gameObject;
+            if (startGameButton) startGameButton.SetActive(false);
+            if (levelSelect) levelSelect.SetActive(false);
             playerNameInput.SetTextWithoutNotify(PlayerPrefs.GetString(SavedNameKey, ""));
             playerNameInput.onEndEdit.AddListener(SetPlayerName);
             sessionNameInput.onEndEdit.AddListener(SetSessionName);
@@ -76,6 +82,22 @@ namespace CupOHappiness.UI
                 ? MultiplayerService.Instance.Sessions.Values.FirstOrDefault() : null;
         }
 
+        public static bool CanStartGame
+        {
+            get
+            {
+                var session = CurrentSession();
+                var network = Unity.Netcode.NetworkManager.Singleton;
+                return session != null && session.IsHost && network != null
+                    && network.IsListening && network.IsServer && network.SceneManager != null;
+            }
+        }
+
+        public void StartGame()
+        {
+            if (CanStartGame) Loader.LoadNetwork(Loader.Scene.FantasyGameScene);
+        }
+
         private void Update()
         {
             Fit();
@@ -88,7 +110,19 @@ namespace CupOHappiness.UI
             joinGate.alpha = joinGate.interactable ? 1 : .45f;
             sessionNameInput.interactable = joinCodeInput.interactable = session == null && !joining;
             playerNameInput.interactable = !joining && !savingName;
-            if (levelSelect) levelSelect.SetActive(session != null && session.IsHost);
+            bool isHost = session != null && session.IsHost;
+            if (startGameButton)
+            {
+                startGameButton.SetActive(isHost);
+                startGameButton.GetComponent<Button>().interactable = CanStartGame;
+            }
+            if (levelSelect)
+            {
+                levelSelect.SetActive(session != null);
+                foreach (Transform child in levelSelect.transform)
+                    child.gameObject.SetActive(child.name != "Normal" && child.name != "Tron" && child.name != "Fantasy"
+                        && (isHost || (leaveGate && child.gameObject == leaveGate.gameObject)));
+            }
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + .25f;
             RefreshSession(session);

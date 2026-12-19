@@ -103,7 +103,7 @@ public class UpgradeManager : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsSpawned || upgradeSelected)
+        if (!IsSpawned || upgradeSelected || GameInput.instance == null)
             return;
 
         if (GameInput.instance.getSelectUpgradeOneInput()) SelectUpgrade(0);

@@ -17,6 +17,7 @@ public class MainMenuManager : NetworkBehaviour
 
     public void StartGame()
     {
+        if (!CupOHappiness.UI.MultiplayerLobbyPanel.CanStartGame) return;
 
         Loader.LoadNetwork(Loader.Scene.FantasyGameScene);  
         /*

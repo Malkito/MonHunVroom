@@ -180638,7 +180638,6 @@ GameObject:
   - component: {fileID: 1737685534}
   - component: {fileID: 1737685533}
   - component: {fileID: 1737685535}
-  - component: {fileID: 1737685536}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -180732,20 +180731,6 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   maxTimerInSeconds: 300
   timerText: {fileID: 1702656907}
---- !u!114 &1737685536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737685530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96f2ec86ce34cbf4c9d7a4de25f3c254, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  optionsPanel: {fileID: 0}
-  firstSelectedElement: {fileID: 0}
 --- !u!1 &1738048031
 GameObject:
   m_ObjectHideFlags: 0

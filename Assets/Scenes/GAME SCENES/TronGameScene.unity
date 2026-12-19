@@ -19637,7 +19637,6 @@ GameObject:
   m_Component:
   - component: {fileID: 462568042}
   - component: {fileID: 462568041}
-  - component: {fileID: 462568043}
   - component: {fileID: 462568044}
   m_Layer: 0
   m_Name: Soundtrack
@@ -19758,18 +19757,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &462568043
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 462568040}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f717eb11c5681b4ab6d38bed8ae0a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &462568044
 MonoBehaviour:
   m_ObjectHideFlags: 0

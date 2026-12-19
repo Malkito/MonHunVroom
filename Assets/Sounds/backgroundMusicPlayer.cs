@@ -7,6 +7,8 @@ public class backgroundMusicPlayer : MonoBehaviour
 
     private void Start()
     {
+        if (!Ami.BroAudio.Runtime.SoundManager.HasInstance)
+            Ami.BroAudio.Runtime.SoundManager.Init();
         BroAudio.Play(BGM);
     }
 

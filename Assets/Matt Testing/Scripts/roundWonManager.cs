@@ -42,6 +42,7 @@ public class roundWonManager : NetworkBehaviour
 
     void Update()
     {
+        if (!IsSpawned || !IsServer) return;
         if(GameStateManager.Instance.CurrentState == GameStateManager.State.RoundWon)
         {
             TurnOnRoundWOnPortalClientRpc();
